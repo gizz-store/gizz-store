@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>GIZZ STORE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #050505, #000);
+      color: white;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 30px;
+      font-weight: bold;
+      letter-spacing: 4px;
+    }
+
+    header span {
+      color: #00ffff;
+    }
+
+    .container {
+      padding: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      justify-content: center;
+    }
+
+    .card {
+      width: 300px;
+      padding: 25px;
+      border-radius: 15px;
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 0 25px rgba(0,255,255,0.08);
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(120deg, transparent, #00ffff33, transparent);
+      transform: rotate(25deg);
+      top: -150%;
+      left: -150%;
+      transition: 0.6s;
+    }
+
+    .card:hover::before {
+      top: 100%;
+      left: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 0 45px rgba(0,255,255,0.3);
+    }
+
+    .card h2 {
+      margin-bottom: 10px;
+    }
+
+    .price {
+      color: #00ffff;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(45deg, #00ffff, #0077ff);
+      color: white;
+      cursor: pointer;
+      width: 100%;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    .payment, .contact {
+      text-align: center;
+      margin: 40px;
+      padding: 25px;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+    }
+
+    .contact a {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 25px;
+      background: #25D366;
+      color: white;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .glow {
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #00ffff;
+      }
+      to {
+        text-shadow: 0 0 35px #00ffff, 0 0 70px #0066ff;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="glow">GIZZ <span>STORE</span></header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Nokos Indonesia</h2>
+    <div class="price">Rp 5.000</div>
+    <button onclick="buy('Nokos Indonesia')">Buy</button>
+  </div>
+
+  <div class="card">
+    <h2>Jasa Bug WhatsApp</h2>
+    <div class="price">Rp 5.000 / nomor</div>
+    <button onclick="buy('Bug WhatsApp')">Buy</button>
+  </div>
+
+</div>
+
+<div class="payment">
+  <h2>Pembayaran</h2>
+  <p>GoPay / DANA: <b>085176961576</b></p>
+  <p>QRIS:</p>
+<img src="assets/qris.png.jpeg" width="200">
+</div>
+
+<div class="contact">
+  <h2>Hubungi Owner</h2>
+  <a href="https://wa.me/62881037673211" target="_blank">
+    Chat WhatsApp
+  </a>
+</div>
+
+<script>
+  function buy(product) {
+    let pesan = 
+      "Halo Admin GIZZ STORE%0A" +
+      "Saya ingin membeli:%0A" +
+      product + "%0A%0A" +
+      "Saya sudah siap melakukan pembayaran.";
+
+    window.open("https://wa.me/62881037673211?text=" + pesan, "_blank");
+  }
+</script>
+
+</body>
+</html>
